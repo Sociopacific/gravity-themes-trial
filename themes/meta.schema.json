@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ThemeMetadata",
+  "description": "Metadata for a Theme Gallery entry. Pairs with a same-id <id>.theme.json payload file.",
+  "type": "object",
+  "required": ["id", "name", "author", "description", "tags", "brandColor"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Kebab-case identifier derived from the name by toThemeId. Must match the file name without the .meta.json suffix."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 40,
+      "description": "Display name. Not localized (brand names stay original)."
+    },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https:\\/\\/github\\.com\\/[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$"
+        }
+      }
+    },
+    "description": {
+      "type": "object",
+      "required": ["en", "ru"],
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 200
+        },
+        "ru": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 200
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "high-contrast",
+          "accessible",
+          "creative",
+          "modern",
+          "high-readability",
+          "corporate",
+          "minimal",
+          "colorful",
+          "pastel"
+        ]
+      },
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "brandColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "description": "Light theme brand color, verified against the payload by the catalog build."
+    }
+  }
+}
